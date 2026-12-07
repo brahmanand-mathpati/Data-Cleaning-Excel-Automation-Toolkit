@@ -1,5 +1,10 @@
 # Change log
 
+## 1.1.1
+
+- The online demo no longer says files stay on your computer; it asks for
+  made-up data instead.
+
 ## 1.1.0
 
 - Stock and customer file types, detected from the column names.

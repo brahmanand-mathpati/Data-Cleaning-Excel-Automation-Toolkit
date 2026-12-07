@@ -87,7 +87,8 @@ def show_results(df, name: str, settings_text: str) -> None:
 
 st.set_page_config(page_title="SheetTidy", page_icon="\u2705", layout="wide")
 st.html(ui.CSS)
-st.html(ui.NAV)
+LOCAL = ui.is_local(st.context.url)
+st.html(ui.nav(LOCAL))
 if st.session_state.get("file") is None and not st.session_state.get("sample"):
     st.html(ui.HERO)
 
@@ -95,6 +96,8 @@ left, right = st.columns([1.15, 1], gap="large", vertical_alignment="center")
 with left:
     st.html(ui.ILLUSTRATION)
 with right:
+    if not LOCAL:
+        st.warning(ui.DEMO_NOTICE)
     uploaded = st.file_uploader("Upload your file", type=["csv", "xlsx", "xls"],
                                 label_visibility="collapsed", key="file")
     use_sample = st.toggle("No file handy? Try the sample data", key="sample")
@@ -119,5 +122,5 @@ with right:
 if df is not None:
     show_results(df, name, settings_text)
 else:
-    st.html(ui.STATS)
+    st.html(ui.stats(LOCAL))
     st.html(ui.DETAILS)

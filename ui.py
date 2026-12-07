@@ -4,6 +4,16 @@ Fonts are the ones already installed on Windows, so the page loads nothing
 from the internet.
 """
 
+from urllib.parse import urlsplit
+
+
+def is_local(url: str | None) -> bool:
+    """True only when the page is open on the computer that runs the app.
+
+    Anything else, including an unknown address, gets no privacy promise.
+    """
+    return urlsplit(url or "").hostname in {"localhost", "127.0.0.1", "::1"}
+
 CSS = """
 <style>
 :root {
@@ -93,12 +103,22 @@ h1, h2, h3 { font-family: var(--serif); letter-spacing: -0.01em; color: var(--in
 </style>
 """
 
-NAV = """
+_NAV = """
 <div class="nav">
   <div class="brand"><span class="logo">&#10003;</span><span>Sheet<i>Tidy</i></span></div>
-  <div class="pill">Runs on your computer</div>
+  <div class="pill">{pill}</div>
 </div>
 """
+
+
+def nav(local: bool) -> str:
+    return _NAV.format(pill="Runs on your computer" if local else "Online demo")
+
+
+DEMO_NOTICE = (
+    "This is an online demo: files you upload are sent to the server that hosts it. "
+    "Use the sample data or made-up files, not real customer data."
+)
 
 HERO = """
 <div class="hero">
@@ -126,14 +146,20 @@ ILLUSTRATION = f"""
 </div>
 """
 
-STATS = """
+_STATS = """
 <div class="stats">
   <div><strong>0</strong><span>Sign-ups needed</span></div>
   <div><strong>&lt;30 s</strong><span>For 10,000 rows</span></div>
   <div><strong>3</strong><span>File types: sales, stock, customers</span></div>
-  <div><strong>Private</strong><span>Files stay on this computer</span></div>
+  <div><strong>{word}</strong><span>{caption}</span></div>
 </div>
 """
+
+
+def stats(local: bool) -> str:
+    word, caption = (("Private", "Files stay on this computer") if local
+                     else ("Demo", "Use made-up data only"))
+    return _STATS.format(word=word, caption=caption)
 
 DETAILS = """
 <div class="section"><div class="eyebrow">What it fixes</div>
