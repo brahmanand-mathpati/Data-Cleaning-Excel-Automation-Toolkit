@@ -5,4 +5,3 @@ __pycache__/
 venv/
 *.egg-info/
 cleaned_output/*.xlsx
-.streamlit/

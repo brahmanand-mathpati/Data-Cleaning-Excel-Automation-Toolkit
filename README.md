@@ -29,9 +29,9 @@ without a country code are assumed to be Indian (`+91`).
 
 ## Screenshots
 
-| Upload | Report | Flagged rows and download |
+| Upload | Results | Rows to check |
 |---|---|---|
-| ![Upload](docs/screenshots/1-upload.png) | ![Report](docs/screenshots/2-report.png) | ![Flagged](docs/screenshots/3-flagged-and-download.png) |
+| ![Upload](docs/screenshots/1-home.png) | ![Results](docs/screenshots/2-results.png) | ![Rows to check](docs/screenshots/3-rows-to-check.png) |
 
 A cleaned example is in [docs/sample_output.xlsx](docs/sample_output.xlsx) and
 the client sign-off template is in [docs/rules-sheet.md](docs/rules-sheet.md).
@@ -41,6 +41,8 @@ the client sign-off template is in [docs/rules-sheet.md](docs/rules-sheet.md).
 ```
 .
 ├── app.py                        # Streamlit upload page
+├── ui.py                         # page styles and layout sections
+├── .streamlit/config.toml        # theme and local-only server settings
 ├── clean_cli.py                  # one-click command-line version
 ├── settings.json                 # which column means what (edit, don't hard-code)
 ├── scripts/generate_sample_data.py  # builds the synthetic demo file
