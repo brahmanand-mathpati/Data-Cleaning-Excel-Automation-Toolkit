@@ -125,3 +125,10 @@ all exact duplicates removed, one date format in the clean sheet, and 10,000
 rows cleaned in under 30 seconds.
 
 See the [change log](CHANGELOG.md) for version history.
+
+## Contributing and licence
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- Released under the [MIT License](LICENSE).
