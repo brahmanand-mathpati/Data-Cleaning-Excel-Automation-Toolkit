@@ -1,95 +1,79 @@
-# Data Cleaning & Excel Automation Toolkit
+# SheetTidy: Data Cleaning & Excel Automation Toolkit
 
-Turns a messy sales/stock/customer Excel or CSV export into a clean file in
-seconds, instead of someone doing it by hand every week.
+Turns a messy sales, stock or customer spreadsheet into a clean Excel file in
+seconds, with a record of every change.
 
-Built for a small trading/retail business whose staff copy-paste-fix files
-full of duplicates, mixed date formats, broken phone numbers, currency
-symbols, and blank cells before they can trust their own reports.
+**Live demo: [sheettidy.streamlit.app](https://sheettidy.streamlit.app/)**
 
-## What it fixes
+> The demo runs on Streamlit's servers. Try it with the sample data or made-up
+> files only. For real customer data, [run it on your own computer](#run-it-on-your-computer).
+
+![SheetTidy home page](docs/screenshots/1-home.png)
+
+## The problem
+
+Staff in small trading and retail businesses fix the same exports by hand every
+week: duplicate rows, mixed date formats, broken phone numbers, currency
+symbols and blank cells. It is slow, and reports built on that data are hard to
+trust.
+
+## What it does
 
 | Problem | Rule |
 |---|---|
-| Duplicate rows | Exact duplicates removed, first copy kept |
-| Mixed date formats | Standardised to `YYYY-MM-DD` |
-| Messy phone numbers | Standardised to `+<country>-<10 digits>` |
-| Currency symbols (`$`, `USD`, commas, parentheses) | Parsed to plain numbers |
-| Inconsistent text case | Names/cities/products → Title Case, emails → lowercase |
-| Missing values | Optional fields filled with a placeholder; rows missing a **required** field are flagged, never silently dropped |
+| Duplicate rows | Exact copies removed, first one kept |
+| Mixed date formats | Converted to `YYYY-MM-DD` |
+| Messy phone numbers | Converted to `+<country>-<number>` |
+| Currency symbols and commas | Removed, leaving a number |
+| Inconsistent capitals and spacing | Names and cities in Title Case, emails in lowercase |
+| Blank optional values | Filled with `Unknown` |
+| Values that cannot be fixed, or blank required values | Row set aside for a person to check |
 
-Rows the tool cannot safely fix are moved to a separate **Flagged** sheet
-instead of being deleted or guessed at. The original input file is never
-modified.
+Nothing is silently dropped or guessed, and the original file is never changed.
 
-**Ambiguous dates:** `03/04/2024` is read as month/day (March 4) and
-`03-04-2024` as day-month (3 April). Confirm this with the client and reorder
-`KNOWN_FORMATS` in `src/cleaning/dates.py` if their files differ. Phone numbers
-without a country code are assumed to be Indian (`+91`).
+The result is one Excel file with four sheets
+([see an example](docs/sample_output.xlsx)):
 
-## Screenshots
+| Sheet | Contents |
+|---|---|
+| Clean | Rows that passed every rule |
+| Flagged | Rows to check, with the source row number and the problem |
+| Report | Counts of what was fixed, removed and flagged |
+| Changes | Every edit: row, column, before, after and reason |
 
-| Upload | Results | Rows to check |
-|---|---|---|
-| ![Upload](docs/screenshots/1-home.png) | ![Results](docs/screenshots/2-results.png) | ![Rows to check](docs/screenshots/3-rows-to-check.png) |
+## Try it
 
-A cleaned example is in [docs/sample_output.xlsx](docs/sample_output.xlsx) and
-the client sign-off template is in [docs/rules-sheet.md](docs/rules-sheet.md).
+1. Open the [live demo](https://sheettidy.streamlit.app/).
+2. Switch on **Try the sample data**, or upload a `.csv` or `.xlsx` file.
+3. Review the summary and the tabs, then download the cleaned file.
 
-## Project layout
+| Results | Rows to check |
+|---|---|
+| ![Results](docs/screenshots/2-results.png) | ![Rows to check](docs/screenshots/3-rows-to-check.png) |
 
-```
-.
-├── app.py                        # Streamlit upload page
-├── ui.py                         # page styles and layout sections
-├── .streamlit/config.toml        # theme and local-only server settings
-├── clean_cli.py                  # one-click command-line version
-├── profiles/                     # column rules for sales, stock, customers
-├── scripts/generate_sample_data.py  # builds the synthetic demo file
-├── data/                         # synthetic messy samples (no real customer data)
-├── src/cleaning/                 # the cleaning rules themselves
-│   ├── dates.py
-│   ├── phone.py
-│   ├── currency.py
-│   ├── text.py
-│   ├── missing.py
-│   ├── duplicates.py
-│   ├── report.py
-│   ├── profiles.py               # file types and detection
-│   ├── profiler.py               # problem list before cleaning
-│   ├── files.py                  # load input, write the result workbook
-│   └── pipeline.py               # wires every rule together
-└── tests/test_cleaning.py        # pytest suite
-```
+## Run it on your computer
 
-## Quick start
+Files stay on your machine when you run it this way. You need Python 3.12 or
+newer.
 
 On Windows, double-click `start_app.bat`. The first run installs everything.
 
 Or by hand:
 
 ```powershell
+git clone https://github.com/brahmanand-mathpati/Data-Cleaning-Excel-Automation-Toolkit.git
+cd Data-Cleaning-Excel-Automation-Toolkit
 pip install -r requirements.txt
-
-# Command-line, one click
-python clean_cli.py data/sample_messy_sales.csv
-
-# Or the upload page
 streamlit run app.py
 ```
 
-Both versions give an Excel file with four sheets:
-
-| Sheet | Contents |
-|---|---|
-| Clean | Rows that passed every rule |
-| Flagged | Rows for a person to check, with the source row number and the problem |
-| Report | Counts of what was fixed, removed and flagged |
-| Changes | Every edit: row, column, before, after and why |
-
-To see what is wrong with a file before changing anything:
+### Command line
 
 ```powershell
+# Clean a file; the result goes to cleaned_output/
+python clean_cli.py data/sample_messy_sales.csv
+
+# List what is wrong with a file without changing anything
 python clean_cli.py data/sample_messy_stock.csv --problems-only
 ```
 
@@ -101,38 +85,43 @@ python clean_cli.py data/sample_messy_stock.csv --problems-only
 | stock | sku, product, category, quantity, unit_cost, last_restocked, supplier |
 | customers | customer_id, customer_name, phone, email, city, signup_date |
 
-The type is detected from the column names, or chosen with `--type`. If a
-client's headers differ, edit the matching file in `profiles/` (or the rules
-panel on the page). `duplicate_subset: null` compares every column; set it to a
-list such as `["order_id"]` to match on those only.
+The type is detected from the column names, or chosen on the page or with
+`--type`. If your headers differ, edit the matching file in `profiles/`, or the
+column rules panel on the page.
 
-## Running the tests
+## Check these before using real data
 
-```powershell
-pip install -r requirements.txt
-pytest tests/ -v
+- `03/04/2024` is read as 4 March and `03-04-2024` as 3 April. If your files
+  differ, reorder `KNOWN_FORMATS` in `src/cleaning/dates.py`.
+- Phone numbers without a country code are given `+91` (India).
+- Agree the rules with the data owner first, using the
+  [rules sheet](docs/rules-sheet.md).
+
+## Tech and layout
+
+Python, pandas, openpyxl, Streamlit and pytest.
+
+```
+app.py              Streamlit page
+ui.py               page styles and sections
+clean_cli.py        command-line version
+start_app.bat       double-click launcher for Windows
+profiles/           column rules for each file type
+src/cleaning/       the cleaning rules and pipeline
+data/               made-up sample files (no real customer data)
+scripts/            sample data generator
+tests/              pytest suite
+docs/               screenshots, sample output, rules sheet
 ```
 
-The tests cover each cleaning rule individually plus the full pipeline
-end-to-end (duplicates removed, bad rows flagged not dropped, original
-DataFrame never mutated).
-
-## Regenerating the sample data
-
-The sample file is synthetic — no real client data — built to match the
-kinds of mess described in the project brief (duplicates, mixed date
-formats, broken phones, currency symbols, blanks):
+## Tests
 
 ```powershell
-python scripts/generate_sample_data.py
+pytest tests -v
 ```
 
-## Notes on scope
+The tests cover each rule, the full pipeline and these targets: no rows lost,
+all exact duplicates removed, one date format in the clean sheet, and 10,000
+rows cleaned in under 30 seconds.
 
-- Runs entirely locally: files never leave the machine, no cloud services,
-  no logins required.
-- Designed for Windows + Python 3.12, using `pandas` + `openpyxl`.
-- Handles 3 file types, the limit of the starter scope.
-- Client/production data should never be committed to this repo or used in
-  a public portfolio — use a public dataset (e.g. Kaggle retail data) and
-  mask any PII shown publicly, as the project brief requires.
+See the [change log](CHANGELOG.md) for version history.
