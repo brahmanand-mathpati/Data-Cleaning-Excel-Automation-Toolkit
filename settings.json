@@ -1,0 +1,11 @@
+{
+  "date_columns": ["order_date"],
+  "phone_columns": ["phone"],
+  "currency_columns": ["unit_price", "total"],
+  "number_columns": ["quantity"],
+  "title_case_columns": ["customer_name", "city", "product"],
+  "lower_case_columns": ["email"],
+  "required_columns": ["order_id", "customer_name", "order_date", "total"],
+  "optional_fill_columns": ["city"],
+  "duplicate_subset": null
+}
