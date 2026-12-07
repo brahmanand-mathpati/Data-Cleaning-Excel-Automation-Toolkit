@@ -1,0 +1,66 @@
+customer_id,customer_name,phone,email,city,signup_date
+C101,sneha KAPOOR,33839 28861,sneha1@Example.com,kolkata,03.09.2024
+C102,PRIYA GUPTA,(286) 852-8975,PRIYA2@Example.com,kolkata,04.11.2024
+C103,Karan Rao,+91 9398368457,Karan3@Example.com,,2024-01-01
+C104,VIKRAM Sharma,82404 33504,VIKRAM4@Example.com,BANGALORE,04.02.2024
+C105,Anita GUPTA,+91 2459334419,Anita5@Example.com,pune ,25-09-2024
+C106,meera GUPTA,(791) 940-9610,meera6@Example.com,kolkata,17.11.2024
+C107,Karan verma,39060 48058,Karan7@Example.com,BANGALORE,04/29/2024
+C108,Rohan Sharma,679-981-3646,Rohan8@Example.com,BANGALORE,02.05.2024
+C109,amit KAPOOR,+91 4168622783,amit9@Example.com,,08/26/2024
+C110,sneha Singh,(146) 591-1665,sneha10@Example.com,pune ,"April 27, 2024"
+C111,amit iyer,(259) 792-7033,amit11@Example.com,BANGALORE,2024-10-03
+C112,PRIYA Sharma,3924051477,PRIYA12@Example.com,kolkata,"March 17, 2024"
+C113,sneha Singh,N/A,sneha13@Example.com, Chennai,"July 19, 2024"
+C114,Rohan Sharma,(698) 042-0439,Rohan14@Example.com,mumbai,2024-06-18
+C115,PRIYA KAPOOR,(451) 046-3681,PRIYA15@Example.com,Hyderabad,"November 12, 2024"
+C116,PRIYA GUPTA,+91 3878003845,PRIYA16@Example.com,,2024-09-28
+C117,Anita Rao,(543) 840-4608,Anita17@Example.com,pune ,25.02.2024
+C118,Rohan verma,68936 39264,Rohan18@Example.com,kolkata,06/12/2024
+,sneha GUPTA,983-248-2629,sneha19@Example.com,kolkata,"January 25, 2024"
+C120,PRIYA GUPTA,520-566-4742,PRIYA20@Example.com,Delhi,2024-02-18
+C121,VIKRAM Singh,+91 9330517289,VIKRAM21@Example.com,kolkata,08.03.2024
+C122,meera Nair,223-306-0463,meera22@Example.com,pune ,25.01.2024
+C123,meera Rao,73660 96569,meera23@Example.com,mumbai,09.07.2024
+C124,meera Sharma,(388) 608-6803,meera24@Example.com,Hyderabad,25-05-2024
+C125,VIKRAM Nair,26490 82771,VIKRAM25@Example.com,Delhi,"March 06, 2024"
+C126,Rohan KAPOOR,N/A,Rohan26@Example.com,,2024-04-28
+C127,Rohan Nair,+91 9371452111,Rohan27@Example.com,kolkata,01.02.2024
+C128,Rohan KAPOOR,8602592222,Rohan28@Example.com,,22.04.2024
+C129,VIKRAM GUPTA,12309 40777,VIKRAM29@Example.com,mumbai,09.08.2024
+C130,sneha Singh,97767 19903,sneha30@Example.com, Chennai,"August 14, 2024"
+C131,sneha Sharma,(220) 502-0994,sneha31@Example.com,Delhi,18.01.2024
+C132,Rohan GUPTA,4999827950,Rohan32@Example.com, Chennai,27.04.2024
+C133,PRIYA KAPOOR,81472 14586,PRIYA33@Example.com,pune ,"September 10, 2024"
+C134,amit verma,98179 46954,amit34@Example.com,kolkata,"December 04, 2024"
+C135,meera Nair,7293430107,meera35@Example.com,pune ,18.10.2024
+C136,Karan Sharma,(558) 303-4414,Karan36@Example.com,kolkata,2024-10-06
+C137,Anita Rao,6990235577,Anita37@Example.com,BANGALORE,24.06.2024
+,Anita Nair,60849 58803,Anita38@Example.com,kolkata,18-10-2024
+C139,PRIYA GUPTA,N/A,PRIYA39@Example.com, Chennai,02-11-2024
+C140,Karan GUPTA,+91 9962914504,Karan40@Example.com,Delhi,06/30/2024
+C141,Anita Nair,+91 4384215031,Anita41@Example.com,mumbai,"October 18, 2024"
+C142,Rohan Singh,5784521823,Rohan42@Example.com,Hyderabad,"May 21, 2024"
+C143,PRIYA Sharma,4091570184,PRIYA43@Example.com, Chennai,08/21/2024
+C144,Anita Singh,(344) 857-1422,Anita44@Example.com,Delhi,"January 06, 2024"
+C145,PRIYA Singh,8585424932,PRIYA45@Example.com, Chennai,11-08-2024
+C146,meera Sharma,207-016-0166,meera46@Example.com,Hyderabad,12-08-2024
+C147,Anita Singh,+91 8179217174,Anita47@Example.com,Hyderabad,03/25/2024
+C148,Rohan iyer,5625577017,Rohan48@Example.com,kolkata,06/23/2024
+C149,VIKRAM Rao,(992) 816-1581,VIKRAM49@Example.com,Hyderabad,26.05.2024
+C150,sneha Singh,82761 53966,sneha50@Example.com,kolkata,07/17/2024
+C151,Rohan verma,971-997-5817,Rohan51@Example.com, Chennai,2024-12-14
+C152,PRIYA KAPOOR,N/A,PRIYA52@Example.com,kolkata,2024-06-29
+C153,PRIYA Singh,29022 78469,PRIYA53@Example.com,Hyderabad,12-03-2024
+C154,VIKRAM iyer,6519098624,VIKRAM54@Example.com,kolkata,2024-11-24
+C155,amit Rao,+91 1403696566,amit55@Example.com,,07/17/2024
+C156,meera GUPTA,3865624220,meera56@Example.com,mumbai,22.02.2024
+,Karan GUPTA,+91 1267969278,Karan57@Example.com,Hyderabad,05/20/2024
+C158,Rohan KAPOOR,(909) 738-4689,Rohan58@Example.com,mumbai,"December 23, 2024"
+C159,meera Rao,19712 84781,meera59@Example.com,Delhi,2024-03-30
+C160,VIKRAM Sharma,(580) 778-7956,VIKRAM60@Example.com, Chennai,2024-04-15
+C145,PRIYA Singh,8585424932,PRIYA45@Example.com, Chennai,11-08-2024
+C160,VIKRAM Sharma,(580) 778-7956,VIKRAM60@Example.com, Chennai,2024-04-15
+C139,PRIYA GUPTA,N/A,PRIYA39@Example.com, Chennai,02-11-2024
+C148,Rohan iyer,5625577017,Rohan48@Example.com,kolkata,06/23/2024
+C120,PRIYA GUPTA,520-566-4742,PRIYA20@Example.com,Delhi,2024-02-18

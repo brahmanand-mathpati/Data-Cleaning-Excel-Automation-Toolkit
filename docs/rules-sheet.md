@@ -1,4 +1,4 @@
-# Cleaning rules sheet
+# Cleaning rules sheet (sales files)
 
 Agree these with the client **before** any work on their files. Changes after
 sign-off are written down with extra time and price first.
@@ -14,6 +14,15 @@ sign-off are written down with extra time and price first.
 | 7 | `email` | Trim spaces, lowercase | - |
 | 8 | `order_id`, `customer_name`, `order_date`, `total` | Must not be blank | Flag the row |
 | 9 | `city` | Fill a blank with `Unknown` | - |
+
+## Stock and customer files
+
+Rules 1, 2, 3 and 6 to 9 work the same way on these columns.
+
+| Type | Dates | Amounts | Must not be blank | Filled with `Unknown` |
+|---|---|---|---|---|
+| Stock | `last_restocked` | `unit_cost`, `quantity` | `sku`, `product`, `quantity` | `category`, `supplier` |
+| Customers | `signup_date` | - | `customer_id`, `customer_name` | `city` |
 
 Client name: ______________________
 

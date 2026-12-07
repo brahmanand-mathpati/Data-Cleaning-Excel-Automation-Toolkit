@@ -130,7 +130,7 @@ STATS = """
 <div class="stats">
   <div><strong>0</strong><span>Sign-ups needed</span></div>
   <div><strong>&lt;30 s</strong><span>For 10,000 rows</span></div>
-  <div><strong>3</strong><span>Sheets in the result</span></div>
+  <div><strong>3</strong><span>File types: sales, stock, customers</span></div>
   <div><strong>Private</strong><span>Files stay on this computer</span></div>
 </div>
 """
@@ -153,7 +153,7 @@ DETAILS = """
 <div class="cards">
   <div class="card"><em>01</em><strong>Upload</strong><p>Drop a .csv or .xlsx file into the box above.</p></div>
   <div class="card"><em>02</em><strong>Review</strong><p>See what was fixed and which rows need a person.</p></div>
-  <div class="card"><em>03</em><strong>Download</strong><p>Get an Excel file with Clean, Flagged and Report sheets.</p></div>
+  <div class="card"><em>03</em><strong>Download</strong><p>Get an Excel file with Clean, Flagged, Report and Changes sheets.</p></div>
 </div>
 """
 

@@ -1,0 +1,11 @@
+{
+  "date_columns": ["signup_date"],
+  "phone_columns": ["phone"],
+  "currency_columns": [],
+  "number_columns": [],
+  "title_case_columns": ["customer_name", "city"],
+  "lower_case_columns": ["email"],
+  "required_columns": ["customer_id", "customer_name"],
+  "optional_fill_columns": ["city"],
+  "duplicate_subset": null
+}

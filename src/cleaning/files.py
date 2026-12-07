@@ -1,4 +1,4 @@
-"""Reading input files and writing the three-sheet result workbook."""
+"""Reading input files and writing the four-sheet result workbook."""
 
 import pandas as pd
 
@@ -12,8 +12,9 @@ def load_table(source, name: str) -> pd.DataFrame:
     return reader(source, dtype=str, keep_default_na=False)
 
 
-def write_workbook(target, clean_df, flagged_df, report_df) -> None:
-    sheets = {"Clean": clean_df, "Flagged": flagged_df, "Report": report_df}
+def write_workbook(target, result) -> None:
+    sheets = {"Clean": result.clean, "Flagged": result.flagged,
+              "Report": result.report, "Changes": result.changes}
     with pd.ExcelWriter(target, engine="openpyxl") as writer:
         for sheet_name, frame in sheets.items():
             frame.to_excel(writer, sheet_name=sheet_name, index=False)

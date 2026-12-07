@@ -1,0 +1,11 @@
+{
+  "date_columns": ["last_restocked"],
+  "phone_columns": [],
+  "currency_columns": ["unit_cost"],
+  "number_columns": ["quantity"],
+  "title_case_columns": ["product", "category", "supplier"],
+  "lower_case_columns": [],
+  "required_columns": ["sku", "product", "quantity"],
+  "optional_fill_columns": ["category", "supplier"],
+  "duplicate_subset": null
+}

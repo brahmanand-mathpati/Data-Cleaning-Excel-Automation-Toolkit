@@ -97,13 +97,49 @@ def inject_messiness(rows):
     return rows
 
 
+def build_stock(n=60):
+    rows = [
+        {
+            "sku": f"SKU{500 + i}",
+            "product": random.choice(PRODUCTS),
+            "category": random.choice(["accessories", "ELECTRONICS", " office", ""]),
+            "quantity": random.choice([str(random.randint(0, 400))] * 9 + ["lots"]),
+            "unit_cost": random_price(),
+            "last_restocked": random_date(),
+            "supplier": random.choice(["acme traders", "NOVA SUPPLY", "Zen Imports", ""]),
+        }
+        for i in range(1, n + 1)
+    ]
+    return rows + [dict(row) for row in random.sample(rows, 5)]
+
+
+def build_customers(n=60):
+    rows = []
+    for i in range(1, n + 1):
+        name = f"{random.choice(FIRST_NAMES)} {random.choice(LAST_NAMES)}"
+        rows.append(
+            {
+                "customer_id": f"C{100 + i}" if i % 19 else "",
+                "customer_name": name,
+                "phone": random_phone() if i % 13 else "N/A",
+                "email": f"{name.split()[0]}{i}@Example.com",
+                "city": random.choice(CITIES),
+                "signup_date": random_date(),
+            }
+        )
+    return rows + [dict(row) for row in random.sample(rows, 5)]
+
+
+def save(rows, name):
+    path = f"data/sample_messy_{name}.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+    print(f"Wrote {len(rows)} rows to {path}")
+
+
 def main():
-    rows = build_rows(180)
-    rows = inject_messiness(rows)
-    df = pd.DataFrame(rows)
-    out_path = "data/sample_messy_sales.csv"
-    df.to_csv(out_path, index=False)
-    print(f"Wrote {len(df)} rows to {out_path}")
+    save(inject_messiness(build_rows(190)), "sales")
+    save(build_stock(), "stock")
+    save(build_customers(), "customers")
 
 
 if __name__ == "__main__":

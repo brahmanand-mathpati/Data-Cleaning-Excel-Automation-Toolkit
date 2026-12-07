@@ -44,9 +44,9 @@ the client sign-off template is in [docs/rules-sheet.md](docs/rules-sheet.md).
 ├── ui.py                         # page styles and layout sections
 ├── .streamlit/config.toml        # theme and local-only server settings
 ├── clean_cli.py                  # one-click command-line version
-├── settings.json                 # which column means what (edit, don't hard-code)
+├── profiles/                     # column rules for sales, stock, customers
 ├── scripts/generate_sample_data.py  # builds the synthetic demo file
-├── data/sample_messy_sales.csv   # synthetic messy sample (no real customer data)
+├── data/                         # synthetic messy samples (no real customer data)
 ├── src/cleaning/                 # the cleaning rules themselves
 │   ├── dates.py
 │   ├── phone.py
@@ -55,6 +55,8 @@ the client sign-off template is in [docs/rules-sheet.md](docs/rules-sheet.md).
 │   ├── missing.py
 │   ├── duplicates.py
 │   ├── report.py
+│   ├── profiles.py               # file types and detection
+│   ├── profiler.py               # problem list before cleaning
 │   ├── files.py                  # load input, write the result workbook
 │   └── pipeline.py               # wires every rule together
 └── tests/test_cleaning.py        # pytest suite
@@ -76,31 +78,33 @@ python clean_cli.py data/sample_messy_sales.csv
 streamlit run app.py
 ```
 
-The command-line version writes `cleaned_output/<name>_clean.xlsx` with three
-sheets: **Clean**, **Flagged**, and **Report** (counts of what was fixed,
-removed, or flagged).
+Both versions give an Excel file with four sheets:
 
-## Adapting it to a new file layout
+| Sheet | Contents |
+|---|---|
+| Clean | Rows that passed every rule |
+| Flagged | Rows for a person to check, with the source row number and the problem |
+| Report | Counts of what was fixed, removed and flagged |
+| Changes | Every edit: row, column, before, after and why |
 
-Column names differ between clients. Instead of changing code, edit
-`settings.json`:
+To see what is wrong with a file before changing anything:
 
-```json
-{
-  "date_columns": ["order_date"],
-  "phone_columns": ["phone"],
-  "currency_columns": ["unit_price", "total"],
-  "number_columns": ["quantity"],
-  "title_case_columns": ["customer_name", "city", "product"],
-  "lower_case_columns": ["email"],
-  "required_columns": ["order_id", "customer_name", "order_date", "total"],
-  "optional_fill_columns": ["city"],
-  "duplicate_subset": null
-}
+```powershell
+python clean_cli.py data/sample_messy_stock.csv --problems-only
 ```
 
-`duplicate_subset: null` compares every column when checking for duplicates;
-set it to a list of column names (e.g. `["order_id"]`) to only match on those.
+## File types
+
+| Type | Expected columns |
+|---|---|
+| sales | order_id, customer_name, phone, email, order_date, product, quantity, unit_price, total, city |
+| stock | sku, product, category, quantity, unit_cost, last_restocked, supplier |
+| customers | customer_id, customer_name, phone, email, city, signup_date |
+
+The type is detected from the column names, or chosen with `--type`. If a
+client's headers differ, edit the matching file in `profiles/` (or the rules
+panel on the page). `duplicate_subset: null` compares every column; set it to a
+list such as `["order_id"]` to match on those only.
 
 ## Running the tests
 
@@ -128,8 +132,7 @@ python scripts/generate_sample_data.py
 - Runs entirely locally: files never leave the machine, no cloud services,
   no logins required.
 - Designed for Windows + Python 3.12, using `pandas` + `openpyxl`.
-- Handles up to 3 file types per the starter-gig scope; add more by widening
-  `settings.json` with another rule set.
+- Handles 3 file types, the limit of the starter scope.
 - Client/production data should never be committed to this repo or used in
   a public portfolio — use a public dataset (e.g. Kaggle retail data) and
   mask any PII shown publicly, as the project brief requires.
